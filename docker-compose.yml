@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ADMIN_USER: ${ADMIN_USER:-admin}
+        ADMIN_PASSWORD: ${ADMIN_PASSWORD:-city123}
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - ADMIN_USER=${ADMIN_USER}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    restart: unless-stopped

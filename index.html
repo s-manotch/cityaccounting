@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำนวณยอดขายขนม</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>บันทึกการส่งขนมและคำนวณยอดขาย</h1>
+
+    <section class="card">
+      <form id="saleForm">
+        <div class="field-group">
+          <label for="date">วันที่</label>
+          <input type="date" id="date" required />
+        </div>
+        <div id="productInputs" class="product-grid"></div>
+        <button type="submit">บันทึกวันนี้</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>สรุปยอดรวมตามสินค้า</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ชื่อสินค้า</th>
+            <th>ขายได้รวม</th>
+            <th>รายรับรวม</th>
+          </tr>
+        </thead>
+        <tbody id="summaryRows"></tbody>
+        <tfoot>
+          <tr>
+            <td>รวมทั้งหมด</td>
+            <td id="summaryTotalSold">0</td>
+            <td id="summaryTotalRevenue">0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>รายละเอียดรายวัน</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>วันที่</th>
+            <th>ชื่อสินค้า</th>
+            <th>ส่ง</th>
+            <th>เหลือ</th>
+            <th>ขายได้</th>
+            <th>ราคา/ชิ้น</th>
+            <th>ยอดเงิน</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
